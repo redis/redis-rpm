@@ -12,7 +12,6 @@ RUN echo '[goreleaser]\nname=GoReleaser\nbaseurl=https://repo.goreleaser.com/yum
     which \
     gcc-toolset-13-gcc \
     gcc-toolset-13-gcc-c++ \
-    clang \
     git \
     make \
     openssl \
@@ -34,6 +33,10 @@ RUN echo '[goreleaser]\nname=GoReleaser\nbaseurl=https://repo.goreleaser.com/yum
     \
     cp /opt/rh/gcc-toolset-13/enable /etc/profile.d/gcc-toolset-13.sh; \
     echo "source /etc/profile.d/gcc-toolset-13.sh" >> /etc/bashrc
+
+# Pin clang 21: RediSearch 8.2 bindgen 0.71 breaks on clang 22; only the 9.8 vault still has 21
+RUN printf '[appstream-9.8-vault]\nname=Rocky Linux 9.8 AppStream (vault)\nbaseurl=https://dl.rockylinux.org/vault/rocky/9.8/AppStream/$basearch/os/\nenabled=0\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-Rocky-9\n' > /etc/yum.repos.d/appstream-9.8-vault.repo && \
+    dnf install -y --enablerepo=appstream-9.8-vault clang-21.1.8
 
 # Install CMake
 COPY install/install_cmake.sh /tmp/
