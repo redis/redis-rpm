@@ -14,7 +14,6 @@ RUN dnf install -y --nobest --skip-broken \
     wget \
     gcc-toolset-13-gcc \
     gcc-toolset-13-gcc-c++ \
-    clang \
     git \
     make \
     openssl \
@@ -36,6 +35,9 @@ RUN dnf install -y --nobest --skip-broken \
     \
     cp /opt/rh/gcc-toolset-13/enable /etc/profile.d/gcc-toolset-13.sh; \
     echo "source /etc/profile.d/gcc-toolset-13.sh" >> /etc/bashrc
+
+# Pin clang 21: RediSearch 8.2 bindgen 0.71 breaks on clang 22
+RUN dnf install -y clang-21.1.8
 
 # Install CMake
 COPY install/install_cmake.sh /tmp/
